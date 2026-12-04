@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Graylight.Infrastructure/Graylight.Infrastructure.csproj" />
+    <ProjectReference Include="../Graylight.TestSupport/Graylight.TestSupport.csproj" />
+  </ItemGroup>
+
+</Project>

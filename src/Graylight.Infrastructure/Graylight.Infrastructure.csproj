@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The outside world: image codecs, the file system and the registry. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Graylight.Domain/Graylight.Domain.csproj" />
+    <ProjectReference Include="../Graylight.Application/Graylight.Application.csproj" />
+    <InternalsVisibleTo Include="Graylight.Infrastructure.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Carries the Vortice.WIC bindings. -->
+    <PackageReference Include="Vortice.Direct2D1" />
+    <PackageReference Include="Vortice.Mathematics" />
+    <!-- LibRaw's native binaries: raw_r.dll, the thread-safe build, with lcms2, zlib1 and jpeg8.
+         LGPL-2.1-only OR CDDL-1.0, linked dynamically. -->
+    <PackageReference Include="Sdcb.LibRaw.runtime.win64" />
+    <!-- libwebp's native binaries: libwebp.dll and libwebpdemux.dll. BSD-3-Clause. -->
+    <PackageReference Include="Imazen.WebP.NativeRuntime.win-x64" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Graylight.Domain/Graylight.Domain.csproj" />
+    <ProjectReference Include="../../src/Graylight.Application/Graylight.Application.csproj" />
+    <ProjectReference Include="../../src/Graylight.Infrastructure/Graylight.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Graylight.Desktop/Graylight.Desktop.csproj" />
+  </ItemGroup>
+
+</Project>

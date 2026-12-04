@@ -1,0 +1,11 @@
+<Project>
+
+  <Import Project="../Directory.Build.props" />
+
+  <!-- Every production assembly ends up inside the Native AOT executable, so the AOT and trim analyzers run on all of
+       them in ordinary builds. -->
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The program is Graylight.exe: the installer, the file associations and the release workflow rely on that name. -->
+    <AssemblyName>Graylight</AssemblyName>
+    <Product>Graylight</Product>
+    <Description>GPU-accelerated image viewer built on Direct3D 12</Description>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Per-monitor DPI awareness and themed common controls; embedded into the native exe as well. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Publishing compiles the app and the runtime into one native exe; that needs the MSVC linker. An ordinary build
+         still runs on CoreCLR. InvariantGlobalization stays off: it would change how file names with š, đ or č sort. -->
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Speed</OptimizationPreference>
+
+    <!-- SharpGen.Runtime, which Vortice is built on, carries no trim annotations; it is rooted below instead. -->
+    <NoWarn>$(NoWarn);IL2104</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Graylight.Domain/Graylight.Domain.csproj" />
+    <ProjectReference Include="../Graylight.Application/Graylight.Application.csproj" />
+    <ProjectReference Include="../Graylight.Infrastructure/Graylight.Infrastructure.csproj" />
+    <InternalsVisibleTo Include="Graylight.Desktop.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D12" />
+    <PackageReference Include="Vortice.DXGI" />
+    <PackageReference Include="Vortice.D3DCompiler" />
+    <PackageReference Include="Vortice.DirectX" />
+    <!-- Hosts the composition swap chain, which is what gives the window per-pixel alpha. -->
+    <PackageReference Include="Vortice.DirectComposition" />
+    <!-- Draws the pages the print window previews and prints. -->
+    <PackageReference Include="Vortice.Direct2D1" />
+    <PackageReference Include="Vortice.Mathematics" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Also drawn by the info panel; the icon the shell shows is the Win32 copy ApplicationIcon embeds. -->
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SharpGen builds COM callback tables by reflecting over static fields. The one callback used here is the stream
+         WIC reads a RAW preview from; rooting the assemblies keeps those fields from being trimmed away. -->
+    <TrimmerRootAssembly Include="SharpGen.Runtime" />
+    <TrimmerRootAssembly Include="SharpGen.Runtime.COM" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Rules over image data, which it is given as bytes and streams: no files of
+       its own, no package and no other Graylight assembly (architecture rule
+       DomainReferencesNoOtherAssembly). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+</Project>

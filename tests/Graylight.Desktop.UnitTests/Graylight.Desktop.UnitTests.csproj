@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The Windows 10 target brings Microsoft's projection of the Windows Runtime classes. The application talks to
+         the Windows Runtime by hand and does without it; the tests read what it hands over back out through it. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Graylight.Desktop/Graylight.Desktop.csproj" />
+    <ProjectReference Include="../Graylight.TestSupport/Graylight.TestSupport.csproj" />
+  </ItemGroup>
+
+</Project>
